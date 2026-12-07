@@ -1,0 +1,15 @@
+# Sector backups written by the scripts. They hold raw disk data: never commit them.
+*.bin
+
+# Test output
+testResults*.xml
+coverage*.xml
+
+# Release build output
+dist/
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
