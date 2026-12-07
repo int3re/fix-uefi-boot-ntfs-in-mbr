@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to diagnose and fix / Как диагностировать и исправить
+    url: https://github.com/int3re/fix-uefi-boot-ntfs-in-mbr#is-this-your-problem
+    about: Run the read-only detector first. / Сначала запустите детектор (только чтение).

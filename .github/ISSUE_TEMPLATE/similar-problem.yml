@@ -1,0 +1,80 @@
+name: Similar problem / Похожая проблема
+description: My PC stopped booting in UEFI mode and this looks like the same cause. / ПК перестал загружаться в UEFI, похоже на ту же причину.
+title: "[Similar] <board> / <BIOS version> / <disk model>"
+labels: ["similar-problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Every report on new hardware helps the next person find the answer.
+        **Remove serial numbers, volume serials and GUIDs** from anything you paste.
+
+        Спасибо за отчёт: каждое новое железо помогает следующему человеку найти ответ.
+        **Удалите серийные номера, серийники томов и GUID** из всего, что вставляете.
+
+  - type: input
+    id: board
+    attributes:
+      label: Motherboard model / Модель материнской платы
+      placeholder: Gigabyte B450M DS3H
+    validations:
+      required: true
+
+  - type: input
+    id: bios
+    attributes:
+      label: BIOS version / Версия BIOS
+      description: Vendor and version, e.g. from the BIOS main page. / Производитель и версия, например с главной страницы BIOS.
+      placeholder: F68d (AMI Aptio)
+    validations:
+      required: true
+
+  - type: input
+    id: disk
+    attributes:
+      label: Disk model / Модель диска
+      description: Model, size, interface (SATA/NVMe), sector size if known. / Модель, объём, интерфейс (SATA/NVMe), размер сектора, если известен.
+      placeholder: Asgard AS1TS3-S7, 1 TB, SATA, 512-byte sectors
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened / Что произошло
+      description: What ran before the PC stopped booting, what the boot menu shows, error messages. / Что запускали перед поломкой, что показывает меню загрузки, тексты ошибок.
+      placeholder: |
+        After running ... the disk is listed in F12 only as "P0: ..." ...
+        With CSM Disabled, Boot Option Priorities is empty ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: detector
+    attributes:
+      label: Output of Test-NtfsVbrInMbr.ps1 / Вывод Test-NtfsVbrInMbr.ps1
+      description: Run it from an elevated PowerShell and paste the whole output. / Запустите в PowerShell от имени администратора и вставьте вывод целиком.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: map
+    attributes:
+      label: Output of `map -r` in UEFI Shell (optional) / Вывод `map -r` в UEFI Shell (необязательно)
+      description: See docs/uefi-shell.md. A photo of the screen is fine too. / См. docs/uefi-shell.ru.md. Фото экрана тоже подойдёт.
+      render: text
+
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you already tried / Что уже пробовали
+      description: Repair-ProtectiveMbr.ps1, CSM settings, Startup Repair, bcdboot ... and the results. / Repair-ProtectiveMbr.ps1, настройки CSM, восстановление запуска, bcdboot ... и результаты.
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy / Приватность
+      options:
+        - label: I removed serial numbers, volume serials and GUIDs. / Я удалил серийные номера, серийники томов и GUID.
+          required: true
