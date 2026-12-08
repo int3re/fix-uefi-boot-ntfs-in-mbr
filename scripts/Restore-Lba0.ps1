@@ -1,4 +1,5 @@
 #Requires -Version 5.1
+
 <#
 .SYNOPSIS
     Writes a sector 0 (LBA 0) backup made by Repair-ProtectiveMbr.ps1 back to the disk.

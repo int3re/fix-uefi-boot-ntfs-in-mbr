@@ -1,4 +1,5 @@
 #Requires -Version 5.1
+
 <#
 .SYNOPSIS
     Finds GPT disks whose sector 0 starts with a file-system boot record (NTFS/FAT/exFAT).

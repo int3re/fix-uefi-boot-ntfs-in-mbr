@@ -1,4 +1,5 @@
 #Requires -Version 5.1
+
 <#
 .SYNOPSIS
     Zeroes bytes 0-445 of sector 0 on a GPT disk whose protective MBR starts with a

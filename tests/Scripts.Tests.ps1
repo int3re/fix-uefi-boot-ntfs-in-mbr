@@ -312,3 +312,24 @@ Describe 'Restore-Lba0.ps1' {
             Should -Throw -ExpectedMessage '*Backup file not found*'
     }
 }
+
+Describe 'Comment-based help of <Name>' -ForEach @(
+    @{ Name = 'Test-NtfsVbrInMbr.ps1' }
+    @{ Name = 'Repair-ProtectiveMbr.ps1' }
+    @{ Name = 'Restore-Lba0.ps1' }
+) {
+    BeforeAll {
+        $script:Help = Get-Help -Name (Join-Path -Path $script:ScriptsDir -ChildPath $Name) -Full
+    }
+
+    It 'is parsed by Get-Help (a synopsis, not the generated syntax line)' {
+        $script:Help.Synopsis | Should -Not -BeLike "$Name*"
+        $script:Help.Synopsis | Should -Not -BeNullOrEmpty
+    }
+
+    It 'has a description, at least one example and the repository link' {
+        @($script:Help.description).Count | Should -BeGreaterThan 0
+        @($script:Help.examples.example).Count | Should -BeGreaterThan 0
+        ($script:Help.relatedLinks | Out-String) | Should -Match 'github\.com/int3re/fix-uefi-boot-ntfs-in-mbr'
+    }
+}
